@@ -1,6 +1,7 @@
 let prv = document.querySelector(".prv");
 let nxt = document.querySelector(".nxt");
 let pages = document.querySelectorAll(".page");
+let page = document.querySelector(".page");
 let currentPage = 1;
 let totalPages = 4;
 
@@ -9,6 +10,13 @@ nxt.addEventListener("click", () => {
     updatePages();
 });
 
+pages.forEach((page,index) => {
+    page.addEventListener("click", () => {
+        currentPage = index + 1;
+        updatePages();
+    })
+    });
+
 prv.addEventListener("click", () => {
     currentPage--;
     updatePages();
@@ -16,7 +24,7 @@ prv.addEventListener("click", () => {
 
 function updatePages() {
     if (currentPage > totalPages) {
-        currentPage = currentPage;
+        currentPage = totalPages;
         alert("No more pages");
     }else if (currentPage < 1) {
         currentPage = 1;
@@ -31,4 +39,4 @@ function updatePages() {
     });
 
 }
-updatePages()
+updatePages();
